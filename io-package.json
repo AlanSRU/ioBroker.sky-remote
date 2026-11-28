@@ -132,6 +132,7 @@
     "compact": true,
     "connectionType": "local",
     "dataSource": "poll",
+    "declareUsedResources": false,
     "adminUI": {
       "config": "json"
     },
