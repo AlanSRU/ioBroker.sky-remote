@@ -149,7 +149,7 @@ the states above.
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
-### __WORK IN PROGRESS__
+### 1.0.8 (2026-12-24)
 - (Alan Paris) Added error reporting via Sentry (can be switched off, see README)
 - (Alan Paris) Updated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8
 - (Alan Paris) Added the message "help": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help
@@ -176,9 +176,6 @@ the states above.
 
 ### 1.0.4 (2026-07-04)
 - (Alan Paris) Removed the abandoned `sky-remote` third-party dependency; the Sky Q / Sky+HD control protocol is now built in and modernized (node:net, Buffer.from, promise-based, no deprecated APIs)
-
-### 1.0.3 (2026-07-04)
-- (Alan Paris) Verified automated release publishing via GitHub Actions trusted publishing (no functional changes)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

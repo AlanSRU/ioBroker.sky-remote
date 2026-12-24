@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "sky-remote",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "news": {
-      "NEXT": {
+      "1.0.8": {
         "en": "Added error reporting via Sentry (can be switched off, see README)\nUpdated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8\nAdded the message \"help\": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help",
         "de": "Fehlerberichte über Sentry hinzugefügt (abschaltbar, siehe README)\n@iobroker/adapter-core auf 3.5.0 aktualisiert, das mit js-controller 8 getestet ist\nNachricht „help“ hinzugefügt: eine Beschreibung des Adapters und seiner Zustände für KI-Agenten (z. B. pi-agent), sowie common.supportedMessages.help",
         "ru": "Добавлена отправка отчётов об ошибках через Sentry (можно отключить, см. README)\n@iobroker/adapter-core обновлён до версии 3.5.0, протестированной с js-controller 8\nДобавлено сообщение «help»: описание адаптера и его состояний для ИИ-агентов (например, pi-agent), а также common.supportedMessages.help",
