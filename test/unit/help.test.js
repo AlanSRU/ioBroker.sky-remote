@@ -8,12 +8,14 @@ const path = require('node:path');
 const { COMMANDS, HELP } = require('../../lib/help');
 const { COMMANDS: KEY_CODES } = require('../../lib/sky-remote');
 
-const mainSource = fs.readFileSync(path.join(__dirname, '../../main.js'), 'utf8');
+// Windows checkouts have CRLF line endings
+const mainSource = fs.readFileSync(path.join(__dirname, '../../main.js'), 'utf8').replace(/\r\n/g, '\n');
 
 /** @returns {string[]} the commands of the switch in onMessage of main.js */
 function commandsOfMain() {
     const start = mainSource.indexOf('    onMessage(obj) {');
     const end = mainSource.indexOf('\n    }\n', start);
+    assert.ok(start >= 0 && end > start, 'onMessage not found in main.js');
     return [...mainSource.slice(start, end).matchAll(/case '([^']+)':/g)].map(m => m[1]);
 }
 
