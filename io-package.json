@@ -3,6 +3,19 @@
     "name": "sky-remote",
     "version": "1.0.7",
     "news": {
+      "NEXT": {
+        "en": "Added error reporting via Sentry (can be switched off, see README)\nUpdated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8\nAdded the message \"help\": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help",
+        "de": "Fehlerberichte über Sentry hinzugefügt (abschaltbar, siehe README)\n@iobroker/adapter-core auf 3.5.0 aktualisiert, das mit js-controller 8 getestet ist\nNachricht „help“ hinzugefügt: eine Beschreibung des Adapters und seiner Zustände für KI-Agenten (z. B. pi-agent), sowie common.supportedMessages.help",
+        "ru": "Добавлена отправка отчётов об ошибках через Sentry (можно отключить, см. README)\n@iobroker/adapter-core обновлён до версии 3.5.0, протестированной с js-controller 8\nДобавлено сообщение «help»: описание адаптера и его состояний для ИИ-агентов (например, pi-agent), а также common.supportedMessages.help",
+        "pt": "Adicionado o envio de relatórios de erros através do Sentry (pode ser desativado, ver README)\n@iobroker/adapter-core atualizado para a versão 3.5.0, testada com o js-controller 8\nAdicionada a mensagem \"help\": uma descrição do adaptador e dos seus estados para agentes de IA (por exemplo, pi-agent), e common.supportedMessages.help",
+        "nl": "Foutrapportage via Sentry toegevoegd (uit te schakelen, zie README)\n@iobroker/adapter-core bijgewerkt naar 3.5.0, getest met js-controller 8\nBericht \"help\" toegevoegd: een beschrijving van de adapter en zijn states voor AI-agents (bijv. pi-agent), en common.supportedMessages.help",
+        "fr": "Ajout de l'envoi de rapports d'erreurs via Sentry (désactivable, voir le README)\nMise à jour de @iobroker/adapter-core vers la version 3.5.0, testée avec js-controller 8\nAjout du message « help » : une description de l'adaptateur et de ses états pour les agents d'IA (par ex. pi-agent), et de common.supportedMessages.help",
+        "it": "Aggiunto l'invio di segnalazioni di errore tramite Sentry (disattivabile, vedere il README)\n@iobroker/adapter-core aggiornato alla versione 3.5.0, testata con js-controller 8\nAggiunto il messaggio \"help\": una descrizione dell'adattatore e dei suoi stati per gli agenti di IA (ad es. pi-agent), e common.supportedMessages.help",
+        "es": "Añadido el envío de informes de errores a través de Sentry (se puede desactivar, ver el README)\n@iobroker/adapter-core actualizado a la versión 3.5.0, probada con js-controller 8\nAñadido el mensaje \"help\": una descripción del adaptador y de sus estados para agentes de IA (p. ej. pi-agent), y common.supportedMessages.help",
+        "pl": "Dodano zgłaszanie błędów przez Sentry (można je wyłączyć, zob. README)\nZaktualizowano @iobroker/adapter-core do wersji 3.5.0, przetestowanej z js-controller 8\nDodano komunikat „help”: opis adaptera i jego stanów dla agentów AI (np. pi-agent) oraz common.supportedMessages.help",
+        "uk": "Додано надсилання звітів про помилки через Sentry (можна вимкнути, див. README)\n@iobroker/adapter-core оновлено до версії 3.5.0, протестованої з js-controller 8\nДодано повідомлення «help»: опис адаптера та його станів для ШІ-агентів (наприклад, pi-agent), а також common.supportedMessages.help",
+        "zh-cn": "新增通过 Sentry 发送错误报告（可关闭，详见 README）\n@iobroker/adapter-core 已更新至 3.5.0，该版本已在 js-controller 8 上测试\n新增消息“help”：为 AI 代理（例如 pi-agent）提供适配器及其状态的说明，并新增 common.supportedMessages.help"
+      },
       "1.0.7": {
         "en": "Adapter requires admin >= 7.8.23 now.\nCorrected admin and changelog translations that used the wrong sense of \"box\", translated the brand name Sky as \"sky\", or inverted the meaning of write-only\nREADME now states the minimum Node.js and js-controller versions",
         "de": "Der Adapter benötigt jetzt admin >= 7.8.23.\nAdmin- und Changelog-Übersetzungen korrigiert, die „Box“ im falschen Sinn verwendeten, den Markennamen Sky als „Himmel“ übersetzten oder die Bedeutung von „nur beschreibbar“ umkehrten\nDie README nennt jetzt die Mindestversionen von Node.js und js-controller",
@@ -137,6 +150,14 @@
       "config": "json"
     },
     "tier": 3,
+    "supportedMessages": {
+      "help": true
+    },
+    "plugins": {
+      "sentry": {
+        "dsn": "https://5d9a1660fd523bd130b88de4a6443bc8@o4512593849286656.ingest.de.sentry.io/4512598554640464"
+      }
+    },
     "dependencies": [
       {
         "js-controller": ">=6.0.11"

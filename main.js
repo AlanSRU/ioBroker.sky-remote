@@ -2,6 +2,7 @@
 
 const utils = require('@iobroker/adapter-core');
 const skyRemote = require('./lib/sky-remote');
+const help = require('./lib/help');
 
 // Delay between commands in a sequence so the Sky box registers each key press.
 const SEQUENCE_DELAY_MS = 500;
@@ -51,6 +52,7 @@ class SkyRemoteAdapter extends utils.Adapter {
 
         this.on('ready', this.onReady.bind(this));
         this.on('stateChange', this.onStateChange.bind(this));
+        this.on('message', this.onMessage.bind(this));
         this.on('unload', this.onUnload.bind(this));
 
         /** @type {boolean | null} */
@@ -161,7 +163,7 @@ class SkyRemoteAdapter extends utils.Adapter {
         for (const button of this.buttons) {
             // extendObject (not setObjectNotExists) so existing installations get the
             // corrected read flag on upgrade
-            await this.extendObjectAsync(`buttons.${button}`, {
+            await this.extendObject(`buttons.${button}`, {
                 type: 'state',
                 common: {
                     name: `Sky ${BUTTON_LABELS[button] || button}`,
@@ -337,6 +339,34 @@ class SkyRemoteAdapter extends utils.Adapter {
                         this.setConnected(false);
                     }
                 });
+        }
+    }
+
+    /**
+     * Answers messages sent with sendTo. Only "help" (for AI agents) exists; the box is
+     * controlled through states. Works without a configured or reachable box.
+     *
+     * @param {ioBroker.Message} obj the received message
+     */
+    onMessage(obj) {
+        if (typeof obj !== 'object' || !obj.command) {
+            return;
+        }
+
+        /** @param {Record<string, unknown>} answer the reply to the sender */
+        const respond = answer => {
+            if (obj.callback) {
+                this.sendTo(obj.from, obj.command, answer, obj.callback);
+            }
+        };
+
+        switch (obj.command) {
+            case 'help':
+                respond({ help: help.HELP, commands: help.COMMANDS });
+                break;
+            default:
+                respond({ error: `Unknown command: ${obj.command}` });
+                break;
         }
     }
 
